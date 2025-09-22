@@ -1,0 +1,17 @@
+<p>Название: {{car.car_name}}</p>
+<p>Цена: {{car.price}}$</p>
+<p>Год выпуска: {{car.year}}</p>
+<p>Пробег: {{car.mileage}} км</p>
+<p>Цвет: {{car.color}}</p>
+<p>Двигатель: {{car.car_volume}}</p>
+<p>Дата: {{car.created_data}}</p>
+
+{% if car.image %}
+<p><img src="{{ car.image.url }}"></p>
+{% else %}
+<p><h1>NO IMAGE</h1></p>
+{% endif %}
+
+
+<button><a href="{% url 'car_update' car.pk %}">UPDATE</a></button>
+<button><a href="{% url 'car_delete' car.pk %}">DELETE</a></button>
